@@ -1,3 +1,5 @@
+<p align="center"><img src=".github/assets/hero.png" alt="Are You Donkey?: A single-file Dunning-Kruger quizlet that plots your confidence vs. your actual score — so you can see exactly where you land" width="100%"></p>
+
 <div align="center">
 
 # Are You Donkey?
@@ -125,12 +127,14 @@ Summarised from commit history and versioning notes, most recent first.
 - **v1.1.0** — Swapped the Dunning-Kruger curve's color gradient to red (low competence) → green (high competence) for more intuitive reading
 - **v1.0.0** — Initial release: 4 topics (Science, History, Finance, Web Dev), 8 questions each, self-rating slider, and an SVG-plotted Dunning-Kruger curve with zone classification (Mt. Stupid, Valley of Despair, Slope of Enlightenment, Plateau)
 
+<!-- tbj:license:start · managed by tbj-brand — edits inside are overwritten -->
 ## License
 
 This project is dual licensed.
 
 - **Community Edition** — [GNU Affero General Public License v3 (AGPLv3)](LICENSE). Free to use, modify, and self-host. If you distribute a modified version or run it as a network service, you must make the corresponding source available.
 - **Commercial License** — for organisations that want to embed, modify, or distribute this software without AGPLv3's obligations. See [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
+<!-- tbj:license:end -->
 
 ## Feedback
 
