@@ -20,3 +20,7 @@ markdown
 # Local secrets must never be served
 .env*
 .dev.vars*
+
+# Build and check scripts
+/scripts
+/docs
