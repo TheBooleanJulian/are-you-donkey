@@ -1,10 +1,12 @@
+<p align="center"><img src=".github/assets/hero.png" alt="Are You Donkey?: A single-file Dunning-Kruger quizlet that plots your confidence vs. your actual score — so you can see exactly where you land" width="100%"></p>
+
 <div align="center">
 
 # Are You Donkey?
 
 **A single-file Dunning-Kruger quizlet that plots your confidence vs. your actual score — so you can see exactly where you land.**
 
-![Version](https://img.shields.io/badge/version-3.6.0-00D4C8)
+![Version](https://img.shields.io/badge/version-3.7.0-00D4C8)
 ![JavaScript](https://img.shields.io/badge/-JavaScript-F7DF1E?logo=javascript&logoColor=black)
 ![HTML](https://img.shields.io/badge/-HTML-E34F26?logo=html5&logoColor=white)
 ![License](https://img.shields.io/badge/license-AGPLv3%20%2B%20Commercial-00D4C8.svg)
@@ -30,6 +32,10 @@ Are You Donkey? quizzes you on a topic of your choice, but makes you self-rate y
 
 ## Screenshots
 
+![Main menu](docs/screenshots/menu.jpg)
+
+![A question with the 30-second clock](docs/screenshots/question.jpg)
+
 ![Are You Donkey? logo](assets/are-you-donkey-logo.png)
 
 ![Internet Meme Culture topic icon](assets/are-you-donkey-internet-meme-culture.png)
@@ -50,6 +56,10 @@ cd are-you-donkey
 # No install needed — open index.html directly in a browser
 open index.html
 ```
+
+The startup logo, main menu, settings, news and pause menu come from the shell shared by every TheBooleanJulian game.
+Its files are in `shell/` and are copies: change them in `thebooleanjulian-games`, never here. To release: raise the version in `index.html`
+(two places) and add an entry to `news.json`. The commit beside the version is written at deploy time by `scripts/stamp.mjs`.
 
 `questions.js` must sit alongside `index.html` in the same folder (loaded via `<script src="questions.js">`).
 
@@ -107,6 +117,7 @@ Static site deployed on Zeabur — connect the repo in the Zeabur dashboard and 
 
 Summarised from commit history and versioning notes, most recent first.
 
+- **v3.7.0** — Main menu, pause (stops the clock and hides the question), carry on an unfinished quiz in the same browser, number keys, news, text size and reduced motion
 - **v3.6.0** — Topic selection now sorts alphabetically at render time regardless of insertion order in `questions.js`; slightly larger font sizes on mobile (question text, answer options, and other reading-flow text) for better readability on small screens
 - **v3.5.0** — Added 2 new topics — Automotive and Vocaloid — bringing the total to 23 topics and 2,300 questions; verified 0/2,300 flagged against the answer-length ratio
 - **v3.4.0** — Added 7 new topics — Singapore, Artificial Intelligence, Design, Anime, Aviation, Psychology, and Military History — bringing the total to 21 topics and 2,100 questions; every new question was written to satisfy the answer-length ratio from the start (verified 0/2,100 flagged) and topic grid widened from 2 to 3 columns to fit the larger topic count
@@ -125,12 +136,14 @@ Summarised from commit history and versioning notes, most recent first.
 - **v1.1.0** — Swapped the Dunning-Kruger curve's color gradient to red (low competence) → green (high competence) for more intuitive reading
 - **v1.0.0** — Initial release: 4 topics (Science, History, Finance, Web Dev), 8 questions each, self-rating slider, and an SVG-plotted Dunning-Kruger curve with zone classification (Mt. Stupid, Valley of Despair, Slope of Enlightenment, Plateau)
 
+<!-- tbj:license:start · managed by tbj-brand — edits inside are overwritten -->
 ## License
 
 This project is dual licensed.
 
 - **Community Edition** — [GNU Affero General Public License v3 (AGPLv3)](LICENSE). Free to use, modify, and self-host. If you distribute a modified version or run it as a network service, you must make the corresponding source available.
 - **Commercial License** — for organisations that want to embed, modify, or distribute this software without AGPLv3's obligations. See [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
+<!-- tbj:license:end -->
 
 ## Feedback
 

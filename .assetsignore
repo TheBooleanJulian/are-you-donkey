@@ -16,3 +16,11 @@ markdown
 /Procfile
 /zeabur.json
 /zbpack.json
+
+# Local secrets must never be served
+.env*
+.dev.vars*
+
+# Build and check scripts
+/scripts
+/docs

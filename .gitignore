@@ -9,3 +9,9 @@ mirror-curve-v2.0.0.zip
 
 # Local tool state, never commit
 .claude/
+# Google Drive / Windows folder metadata, never commit
+desktop.ini
+
+# Written at deploy time by scripts/stamp.mjs
+build.js
+.wrangler/

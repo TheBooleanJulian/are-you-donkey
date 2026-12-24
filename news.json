@@ -1,0 +1,7 @@
+{ "schema": 1, "game": "are-you-donkey", "entries": [
+  { "id": "3.7.0", "type": "release", "version": "3.7.0", "date": "2026-12-24", "title": { "en": "A main menu, and you can pause" }, "changes": [
+    { "kind": "new", "text": { "en": "Pause a quiz. The clock stops and the question hides." } },
+    { "kind": "new", "text": { "en": "Leave and carry on later in the same browser." } },
+    { "kind": "new", "text": { "en": "Answer with the number keys. Change the keys in Settings." } },
+    { "kind": "new", "text": { "en": "Bigger text and reduced motion." } } ] }
+] }
