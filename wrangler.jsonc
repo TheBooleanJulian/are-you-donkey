@@ -1,9 +1,11 @@
-// Cloudflare Workers Builds: no build command, deploy command `npx wrangler deploy`. Served files: see .assetsignore.
+// Cloudflare Workers Builds: deploy command `npx wrangler deploy`. Served files: see .assetsignore.
+// The build command below only writes build.js, the commit the main menu shows.
 {
   "name": "are-you-donkey",
   "account_id": "c580c4403524273d1bece674117472dd",
   "compatibility_date": "2026-10-01",
   "workers_dev": true,
+  "build": { "command": "node scripts/stamp.mjs build.js" },
   "assets": {
     "directory": "./",
     "not_found_handling": "none"
