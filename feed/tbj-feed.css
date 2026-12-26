@@ -1,0 +1,23 @@
+/* TBJ live feed. Source: thebooleanjulian-games/feed. Julian Unified UI by default; a game restyles it with the --feed-* values. */
+.tbj-feed {
+  --_ink: var(--feed-ink, #e8ecff); --_muted: var(--feed-muted, #9ca5d4); --_line: var(--feed-line, #262d52); --_hot: var(--feed-hot, #00e5ff); --_on-hot: var(--feed-on-hot, #02101a);
+  --_title: var(--feed-title, "Chakra Petch", system-ui, sans-serif); --_font: var(--feed-font, "IBM Plex Sans", system-ui, sans-serif); --_mono: var(--feed-mono, "JetBrains Mono", ui-monospace, Consolas, monospace);
+  color: var(--_ink); font-family: var(--_font); text-align: left;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .tbj-feed { --_ink: var(--feed-ink, #0b1030); --_muted: var(--feed-muted, #414a78); --_line: var(--feed-line, #cdd4f0); --_hot: var(--feed-hot, #00c8e8); }
+}
+:root[data-theme="light"] .tbj-feed { --_ink: var(--feed-ink, #0b1030); --_muted: var(--feed-muted, #414a78); --_line: var(--feed-line, #cdd4f0); --_hot: var(--feed-hot, #00c8e8); }
+.tbj-feed[hidden], .tbj-feed [hidden] { display: none; }
+.tbj-feed-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding-bottom: 10px; border-bottom: 1px solid var(--_line); }
+.tbj-feed-title { margin: 0; font: 600 18px/1.3 var(--_title); }
+.tbj-feed-total { font: 500 11.5px/1.4 var(--_mono); color: var(--_muted); }
+.tbj-feed-list { list-style: none; margin: 0; padding: 0; }
+.tbj-feed-row { display: grid; grid-template-columns: 8.5ch minmax(0, 1fr) auto 4ch; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--_line); font: 400 13px/1.4 var(--_mono); }
+.tbj-feed-id, .tbj-feed-ago { color: var(--_muted); font-size: 11.5px; }
+.tbj-feed-say { overflow-wrap: anywhere; }
+.tbj-feed-score { font-weight: 600; padding: 2px 7px; border-radius: 2px; font-variant-numeric: tabular-nums; }
+.tbj-feed-hot { background: var(--_hot); color: var(--_on-hot); }
+.tbj-feed-ago { text-align: right; }
+.tbj-feed-empty, .tbj-feed-note { margin: 12px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--_muted); }
+@media (max-width: 480px) { .tbj-feed-row { grid-template-columns: minmax(0, 1fr) auto 4ch; } .tbj-feed-id { display: none; } }
