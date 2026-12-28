@@ -24,3 +24,9 @@ markdown
 # Build and check scripts
 /scripts
 /docs
+
+# The Worker (with its answer key) and its packages
+/server
+/tests
+/package.json
+/package-lock.json

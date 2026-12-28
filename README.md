@@ -6,7 +6,7 @@
 
 **A single-file Dunning-Kruger quizlet that plots your confidence vs. your actual score — so you can see exactly where you land.**
 
-![Version](https://img.shields.io/badge/version-3.7.0-00D4C8)
+![Version](https://img.shields.io/badge/version-3.8.0-00D4C8)
 ![JavaScript](https://img.shields.io/badge/-JavaScript-F7DF1E?logo=javascript&logoColor=black)
 ![HTML](https://img.shields.io/badge/-HTML-E34F26?logo=html5&logoColor=white)
 ![License](https://img.shields.io/badge/license-AGPLv3%20%2B%20Commercial-00D4C8.svg)
@@ -28,7 +28,22 @@ Are You Donkey? quizzes you on a topic of your choice, but makes you self-rate y
 - **Dunning-Kruger curve plot** with a written verdict, score-by-difficulty-tier breakdown, specific calibration insights (weakest tier, timeouts, confidence gap), and a "what to do next" recommendation
 - **Confetti burst** on results
 - **Export results as PNG** to share
-- Zero dependencies, zero build step — open `index.html` in a browser and go
+- The quiz itself needs no packages or build: open `index.html` in a browser and go
+
+## Live feed
+
+The topic and results screens can show the last 20 finished quizzes and how many have finished, with no names: a random
+code, the topic, the self-rating, the score and how long ago. It shows only real results and is hidden until its database
+is set up. The shared pieces in `feed/` and `server/feed.js` are copies from `thebooleanjulian-games/feed`.
+
+- **Kept:** topic, self-rating, score and time of the last 20 quizzes, and a running count. No names, ids, cookies or IPs.
+- **Checks:** the server works the score out from the answers (`server/result.js`), takes posts only from this site and
+  limits each address to 6 posts and 60 reads a minute.
+- **To turn it on:** apply the `are_you_donkey` migration in `thebooleanjulian-db`, run
+  `scripts/provision.mjs … are_you_donkey` there, and add the Hyperdrive id to `wrangler.jsonc`.
+- **Tests:** `node --test tests/result.test.mjs`
+
+![The live feed, filled with demo data](docs/screenshots/live-feed.png)
 
 ## Screenshots
 
@@ -117,6 +132,7 @@ Static site deployed on Zeabur — connect the repo in the Zeabur dashboard and 
 
 Summarised from commit history and versioning notes, most recent first.
 
+- **v3.8.0** — Anonymous live feed of finished quizzes (topic, self-rating, score), once its database is set up
 - **v3.7.0** — Main menu, pause (stops the clock and hides the question), carry on an unfinished quiz in the same browser, number keys, news, text size and reduced motion
 - **v3.6.0** — Topic selection now sorts alphabetically at render time regardless of insertion order in `questions.js`; slightly larger font sizes on mobile (question text, answer options, and other reading-flow text) for better readability on small screens
 - **v3.5.0** — Added 2 new topics — Automotive and Vocaloid — bringing the total to 23 topics and 2,300 questions; verified 0/2,300 flagged against the answer-length ratio

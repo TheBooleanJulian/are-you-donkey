@@ -1,0 +1,6 @@
+{
+  "name": "are-you-donkey",
+  "private": true,
+  "scripts": { "test": "node --test tests/result.test.mjs" },
+  "dependencies": { "postgres": "^3.4.11" }
+}
