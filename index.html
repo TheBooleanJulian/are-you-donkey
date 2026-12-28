@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shell/tbj-shell.css">
+<link rel="stylesheet" href="feed/tbj-feed.css">
 <style>
   :root{
     --void:#050508;
@@ -316,12 +317,17 @@
   .menu-btn{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:5;width:44px;height:44px;border-radius:10px;border:1px solid rgba(232,236,241,0.4);background:var(--surface-2);color:var(--text);font-size:18px;cursor:pointer;}
   .menu-btn:focus-visible{outline:3px solid var(--teal);outline-offset:2px;}
   :root[data-tbj-motion="reduce"] *{animation:none!important;transition:none!important;}
+  /* The live feed is the shared one in feed/ (never edited here), in this quiz's colours. */
+  #feed-slot .card{margin-top:20px;}
+  .tbj-feed{--feed-ink:var(--text);--feed-muted:var(--muted);--feed-line:rgba(232,236,241,0.14);--feed-hot:var(--gold);--feed-on-hot:var(--void);
+    --feed-title:'Space Grotesk',sans-serif;--feed-font:'Space Grotesk',sans-serif;--feed-mono:'JetBrains Mono',monospace;}
 </style>
 </head>
 <body>
 <script src="shell/tbj-splash.js"></script>
 <script src="build.js"></script>
-<script src="shell/tbj-shell.js" data-game="are-you-donkey" data-version="v3.7.0 ({build})"></script>
+<script src="feed/tbj-feed.js"></script>
+<script src="shell/tbj-shell.js" data-game="are-you-donkey" data-version="v3.8.0 ({build})"></script>
 <div class="app" id="app" hidden>
   <button class="menu-btn" id="menu-btn" aria-label="Pause" title="Pause (Esc)">☰</button>
 
@@ -362,6 +368,7 @@
       </div>
     </div>
     <div class="rating-readout"><span id="conf-value">5</span> / 10<span class="desc" id="conf-desc">Middling — you know some things and suspect you don't know others.</span></div>
+    <p class="rating-help hidden" id="feed-notice" style="margin:16px 0 0;">When you finish, your topic, self-rating and score show in the live list, with no name.</p>
     <div class="btn-row">
       <button class="btn" id="start-quiz-btn">Start the quiz →</button>
     </div>
@@ -423,6 +430,8 @@
       <button class="btn btn-ghost" id="share-results-btn">Share results ↓</button>
     </footer>
   </section>
+
+  <div id="feed-slot"><section class="card" id="live-feed"></section></div>
 
   <footer class="site-footer">Built by TheBooleanJulian</footer>
 
@@ -502,12 +511,25 @@ const screenQuiz    = document.getElementById('screen-quiz');
 const screenResults = document.getElementById('screen-results');
 const explainerSection = document.getElementById('explainer');
 
+/* The last finished quizzes, with no names. It stays hidden until the server has a feed. */
+const feedSlot = document.getElementById('feed-slot');
+const feed = TBJFeed.mount(document.getElementById('live-feed'), {
+  title: 'Just finished',
+  unit: ['quiz finished', 'quizzes finished'],
+  say: row => `someone on ${TOPICS.find(t => t.id === row.kind)?.name ?? 'a quiz'}, self-rated ${row.rating}%`,
+  note: 'Finished quizzes, newest first. No names are kept.',
+  onLive: () => document.getElementById('feed-notice').classList.remove('hidden')
+});
+
 let shown = screenTopics; // the game screen in front
 function showOnly(el){
   [screenTopics, screenRating, screenQuiz, screenResults].forEach(s => s.classList.add('hidden'));
   el.classList.remove('hidden');
   const onHomepage = el === screenTopics;
   explainerSection.classList.toggle('hidden', !onHomepage);
+  const withFeed = onHomepage || el === screenResults;
+  feedSlot.classList.toggle('hidden', !withFeed);
+  if (withFeed) feed.refresh();
   shown = el;
   window.scrollTo({top:0, behavior: shell.motion() ? 'auto' : 'smooth'});
 }
@@ -576,7 +598,7 @@ function openGame(el){ app.hidden = false; showOnly(el); return shell.coach(); }
 const text = (tag, s) => Object.assign(document.createElement(tag), { textContent: s });
 
 const shell = TBJShell.create({
-  id: 'are-you-donkey', title: 'Are You Donkey?', version: '3.7.0', repo: 'TheBooleanJulian/are-you-donkey', news: 'news.json',
+  id: 'are-you-donkey', title: 'Are You Donkey?', version: '3.8.0', repo: 'TheBooleanJulian/are-you-donkey', news: 'news.json',
   tagline: 'Find out where you actually stand.',
   sound: [], graphics: false, autosaves: true, // no sound and no 3D picture, so no settings for them
   playLabel: 'Pick a topic',
@@ -768,6 +790,7 @@ function advanceQuestion(isTimeout){
     qBarFill.style.width = '100%';
     dropQuiz();
     computeResults();
+    feed.send({ topic: state.topic.id, confidence: state.confidence, answers: state.activeQuestions.map((q, i) => [state.topic.questions.indexOf(q), state.answers[i]]) });
     showOnly(screenResults);
     launchConfetti();
   }

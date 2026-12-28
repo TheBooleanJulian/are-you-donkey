@@ -15,3 +15,5 @@ desktop.ini
 # Written at deploy time by scripts/stamp.mjs
 build.js
 .wrangler/
+# Written at deploy time by scripts/key.mjs
+server/key.js

@@ -1,4 +1,6 @@
 { "schema": 1, "game": "are-you-donkey", "entries": [
+  { "id": "3.8.0", "type": "release", "version": "3.8.0", "date": "2026-12-27", "title": { "en": "See what others just scored" }, "changes": [
+    { "kind": "new", "text": { "en": "A live list of finished quizzes: topic, self-rating and score, with no names." } } ] },
   { "id": "3.7.0", "type": "release", "version": "3.7.0", "date": "2026-12-24", "title": { "en": "A main menu, and you can pause" }, "changes": [
     { "kind": "new", "text": { "en": "Pause a quiz. The clock stops and the question hides." } },
     { "kind": "new", "text": { "en": "Leave and carry on later in the same browser." } },
